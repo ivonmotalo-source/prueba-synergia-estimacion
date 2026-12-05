@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimador de honorarios de Synergía Partners.">
+  <title>Synergía Estima | Synergía Partners</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="brand">
+    <div class="wrap brand-inner">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <div><h1>Synergía Partners</h1><p>Synergía Estima</p></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h2>Estimador de honorarios</h2>
+      <p>Configura el escenario del prospecto y revisa el estimado antes de solicitar la cotización.</p>
+    </div>
+    <div class="layout">
+      <form class="panel configuration" aria-labelledby="scenario-title">
+        <h3 id="scenario-title">Escenario del prospecto</h3>
+        <fieldset>
+          <legend>Servicios</legend>
+          <div class="choices">
+            <label class="choice"><input id="accounting" type="checkbox"> Contabilidad</label>
+            <label class="choice"><input id="tax" type="checkbox"> Fiscal</label>
+            <label class="choice"><input id="pld" type="checkbox"> PLD</label>
+          </div>
+        </fieldset>
+        <div class="fields">
+          <div class="field">
+            <label for="movements">Movimientos mensuales</label>
+            <select id="movements">
+              <option value="">Por confirmar</option>
+              <option value="low">Hasta 100</option>
+              <option value="medium">De 101 a 300</option>
+              <option value="high">Más de 300</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="accounts">Cuentas bancarias</label>
+            <input id="accounts" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej. 1" aria-describedby="accounts-option">
+            <label class="confirm" id="accounts-option"><input id="accounts-unknown" type="checkbox"> Por confirmar</label>
+          </div>
+          <fieldset class="field">
+            <legend>¿Vende por plataformas?</legend>
+            <div class="choices">
+              <label class="choice"><input name="platforms" type="radio" value="yes"> Sí</label>
+              <label class="choice"><input name="platforms" type="radio" value="no"> No</label>
+              <label class="choice"><input name="platforms" type="radio" value="" checked> Por confirmar</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="months">Meses de contabilidad pendientes</label>
+            <input id="months" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej. 0" aria-describedby="months-option">
+            <label class="confirm" id="months-option"><input id="months-unknown" type="checkbox"> Por confirmar</label>
+          </div>
+        </div>
+      </form>
+      <section class="panel estimate" aria-labelledby="estimate-title">
+        <div class="section-heading">
+          <h3 id="estimate-title">Estimado de honorarios</h3>
+          <span id="status" class="badge pending" hidden>Estimado parcial</span>
+        </div>
+        <div class="totals" aria-live="polite" aria-atomic="true">
+          <div class="total monthly">
+            <span>Mensualidad estimada</span>
+            <strong id="monthly">—</strong>
+            <small id="monthly-note"></small>
+          </div>
+          <div class="total once">
+            <span>Puesta al día</span>
+            <strong id="catchup">—</strong>
+            <small>Por única vez</small>
+          </div>
+        </div>
+        <p id="rates" class="rates"></p>
+        <h4>Desglose</h4>
+        <dl id="breakdown"></dl>
+        <p id="pending-note" class="notice pending" hidden></p>
+        <p id="pld-note" class="notice" hidden></p>
+        <button id="quote" type="button" aria-describedby="quote-help">Solicitar cotización por WhatsApp</button>
+        <p id="quote-help" class="help" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+
